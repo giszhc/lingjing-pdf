@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="宇境自研的本地 PDF 编辑器。修改原文、整理页面，把两张发票拼在一张 A4 上。支持 Windows 和 macOS，提供 Windows x64 安装包。">
+  <meta name="theme-color" content="#eef2fa">
+  <title>聆境 PDF · 宇境桌面文档工具</title>
+  <link rel="icon" href="assets/appIcon.png">
+  <link rel="stylesheet" href="site.css?v=downloads-2">
+  <script src="downloads.js" defer></script>
+</head>
+<body>
+  <header><nav class="wrap" aria-label="主导航">
+    <a class="brand" href="#top"><img src="assets/appIcon.png" width="32" height="32" alt="">聆境 PDF</a>
+    <div class="navlinks"><a href="#features">功能</a><a href="https://github.com/giszhc/lingjing-pdf">GitHub</a><a class="nav-download" href="#download">下载</a></div>
+  </nav></header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap spread">
+        <div class="intro"><p class="byline">宇境自主研发 · <strong>完全免费</strong></p><h1>聆境 <span>PDF</span></h1>
+          <p class="lead">在电脑上读文档、改原文、整理发票。</p>
+          <p class="sub">合同、票据都在本地处理，打开文件就能编辑。</p>
+          <div class="buttons"><a id="hero-windows" class="primary" href="https://github.com/giszhc/lingjing-pdf/releases/download/v0.1.1/lingjing-pdf_0.1.1_x64-setup.exe?download=1">下载 Windows 版</a><a class="outline" href="#mac-download">下载 macOS 版</a></div>
+          <p class="meta">支持 Windows 和 macOS</p>
+        </div>
+        <div class="art"><img src="assets/welcomePaper.webp" alt="" fetchpriority="high"></div>
+      </div>
+    </section>
+    <section id="features" class="feature dark">
+      <div class="wrap">
+        <div class="section-head"><h2>两张发票，<br>一张 A4。</h2><p>把几份发票拖进窗口，选「双票拼版」。顺序、位置先在预览里看清楚，再送去打印。要剪开贴单，还可以加一条裁剪线。</p></div>
+        <figure class="screen invoice"><img src="assets/invoices.png" alt="发票打印界面，两份示例票据上下排在同一张 A4 纸上" loading="lazy" width="1280" height="860"></figure>
+      </div>
+    </section>
+    <section class="feature paper"><div class="wrap edit">
+      <div><h2>把附件收进<br>同一份 PDF。</h2><p>报销单后面少一张付款截图？在「页面」里追加图片，它就排在文末。横着的页面可以转正，需要单发的那一页也能另存。</p>
+      <dl><dt>改原文</dt><dd>直接修改 PDF 中可编辑的文字。</dd><dt>做批注</dt><dd>圈出条款，画上箭头，盖上「已审核」。</dd></dl></div>
+      <figure class="screen"><img src="assets/pages.png" alt="页面工具栏提供旋转、插入空白页、追加 PDF 或图片以及删除页" loading="lazy" width="1280" height="860"></figure>
+    </div></section>
+    <section id="download">
+      <div class="wrap">
+        <div class="download-title"><h2>下载聆境 PDF</h2><a href="https://github.com/giszhc/lingjing-pdf/releases">版本记录</a></div>
+        <div class="platforms">
+          <section><h3>Windows</h3><p id="win-status">Windows x64 · v0.1.1</p>
+            <div class="buttons" id="win-links"><a class="primary" href="https://github.com/giszhc/lingjing-pdf/releases/download/v0.1.1/lingjing-pdf_0.1.1_x64-setup.exe?download=1">下载 EXE</a><a class="outline" href="https://github.com/giszhc/lingjing-pdf/releases/download/v0.1.1/lingjing-pdf_0.1.1_x64_zh-CN.msi?download=1">下载 MSI</a></div>
+          </section>
+          <section id="mac-download"><h3>macOS</h3><p id="mac-status" aria-live="polite">安装包发布情况见版本记录。</p>
+            <div class="buttons" id="mac-links"><a class="outline" href="https://github.com/giszhc/lingjing-pdf/releases">查看 macOS 发布情况</a></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div class="footer-info">
+        <div class="footer-brand"><img src="assets/appIcon.png" width="48" height="48" alt=""><strong>聆境 PDF</strong></div>
+        <p>宇境自主研发</p>
+        <a class="feedback" href="mailto:yjnova@126.com">联系与反馈 · yjnova@126.com</a>
+      </div>
+      <div class="community"><div><h3>关注宇境公众号</h3><p>微信扫码，了解产品更新</p></div>
+        <details class="wechat-zoom"><summary aria-label="放大或收起宇境公众号二维码"><img src="assets/yujingWechat.png" width="200" height="200" loading="lazy" alt="宇境微信公众号二维码"></summary></details>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
