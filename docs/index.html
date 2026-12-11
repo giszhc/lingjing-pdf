@@ -3,64 +3,259 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="宇境自研的本地 PDF 编辑器。修改原文、整理页面，把两张发票拼在一张 A4 上。支持 Windows 和 macOS，提供 Windows x64、Apple 芯片和 Intel Mac 安装包。">
-  <meta name="theme-color" content="#eef2fa">
-  <title>聆境 PDF · 宇境桌面文档工具</title>
+  <meta name="description" content="聆境 PDF 是宇境自研的本地 PDF 编辑器：把两张发票拼在一张 A4 上打印，追加图片补全报销附件，直接修改 PDF 文字并加批注。支持 Windows 与 macOS（Apple 芯片 / Intel），文件全程在本机处理。">
+  <meta name="theme-color" content="#07080b">
+  <title>聆境 PDF · 把票据拼好，再改 PDF</title>
   <link rel="icon" href="assets/appIcon.png">
-  <link rel="stylesheet" href="site.css?v=downloads-2">
-  <script src="downloads.js?v=latest-1" defer></script>
+  <link rel="stylesheet" href="site.css?v=glass-1">
+  <script src="site.js?v=glass-1" defer></script>
 </head>
 <body>
-  <header><nav class="wrap" aria-label="主导航">
-    <a class="brand" href="#top"><img src="assets/appIcon.png" width="32" height="32" alt="">聆境 PDF</a>
-    <div class="navlinks"><a href="#features">功能</a><a href="https://github.com/giszhc/lingjing-pdf">GitHub</a><a class="nav-download" href="#download">下载</a></div>
-  </nav></header>
+  <header class="nav" id="nav">
+    <div class="nav-in">
+      <a class="brand" href="#top"><img src="assets/appIcon.png" width="22" height="22" alt="">聆境 PDF</a>
+      <nav class="links" aria-label="主导航">
+        <a href="#print">打印拼版</a>
+        <a href="#pages">页面处理</a>
+        <a class="hide-sm" href="https://github.com/giszhc/lingjing-pdf/releases">版本记录</a>
+        <a class="hide-sm" href="https://github.com/giszhc/lingjing-pdf">GitHub</a>
+      </nav>
+      <a class="nav-cta" href="#download">下载</a>
+    </div>
+  </header>
+
   <main id="top">
+    <!-- 首屏：左边说清楚做什么，右边直接给一张排好版的 A4 预览 -->
     <section class="hero">
-      <div class="wrap spread">
-        <div class="intro"><p class="byline">宇境自主研发 · <strong>完全免费</strong></p><h1>聆境 <span>PDF</span></h1>
-          <p class="lead">在电脑上读文档、改原文、整理发票。</p>
-          <p class="sub">合同、票据都在本地处理，打开文件就能编辑。</p>
-          <div class="buttons"><a id="hero-windows" class="primary" href="https://github.com/giszhc/lingjing-pdf/releases/latest">下载 Windows 版</a><a class="outline" href="#mac-download">下载 macOS 版</a></div>
-          <p class="meta">支持 Windows 和 macOS</p>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><i class="pulse"></i>本地 PDF 编辑器 · Windows / macOS</p>
+          <h1>把票据拼好，<br>再改 PDF。</h1>
+          <p class="lead">两张发票排进一张 A4，打印出来剪开贴单；漏掉的付款截图，直接追加到文件末尾。整份文件都在本机处理。</p>
+          <div class="cta">
+            <a class="btn btn-solid" href="#download">下载安装包<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8.2M4.6 7.6 8 11l3.4-3.4M3 13.5h10"/></svg></a>
+            <a class="btn btn-glass" href="#print">看功能</a>
+          </div>
+          <ul class="facts">
+            <li><b>免费</b>无需账号</li>
+            <li><b>v0.1.15</b>最新正式版</li>
+            <li><b>本地</b>文件不出机器</li>
+          </ul>
         </div>
-        <div class="art"><img src="assets/welcomePaper.webp" alt="" fetchpriority="high"></div>
+
+        <div class="hero-art">
+          <figure class="tickets" aria-label="两张待拼版的票据样张">
+             <img class="doc doc--inv tickets-a" src="assets/doc-invoice.png" width="1600" height="1136" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
+            <img class="doc doc--train tickets-b" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
+            <div class="tickets-tag">
+              <span class="tag-line"><i></i>2 张票据 · 已排入 A4</span>
+              <span class="tag-sum mono">合计 ¥441.00</span>
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
-    <section id="features" class="feature dark">
+
+    <!-- 产品界面：真实窗口结构，浅灰面板、抽屉侧栏、画布上的 A4 -->
+    <section class="showcase" aria-label="聆境 PDF 应用界面">
       <div class="wrap">
-        <div class="section-head"><h2>两张发票，<br>一张 A4。</h2><p>把几份发票拖进窗口，选「双票拼版」。顺序、位置先在预览里看清楚，再送去打印。要剪开贴单，还可以加一条裁剪线。</p></div>
-        <figure class="screen invoice"><img src="assets/invoices.png" alt="发票打印界面，两份示例票据上下排在同一张 A4 纸上" loading="lazy" width="1280" height="860"></figure>
+        <div class="win">
+          <div class="win-bar">
+            <span class="lights"><i class="l-r"></i><i class="l-y"></i><i class="l-g"></i></span>
+            <span class="win-name">差旅报销单.pdf</span>
+          </div>
+          <div class="win-tabs">
+            <span class="tab is-on"><i></i>差旅报销单.pdf</span>
+            <span class="tab"><i></i>发票扫描件.pdf</span>
+            <span class="tab-plus">+</span>
+          </div>
+          <div class="win-menu">
+            <span>文件</span><span>开始</span><span>编辑</span><span>页面</span><span class="is-on">发票</span>
+          </div>
+          <div class="win-tool">
+            <span class="tool"><svg viewBox="0 0 20 20"><path d="M6 12.5V6.6a1.3 1.3 0 0 1 2.6 0v4.6m0-5.6a1.3 1.3 0 0 1 2.6 0v5m0-4a1.3 1.3 0 0 1 2.6 0v3m0-2a1.3 1.3 0 0 1 2.6 0v4.2c0 2.6-1.8 4.6-4.4 4.6-2 0-3-.8-4-2.2L4.6 13"/></svg>选择</span>
+            <span class="tool"><svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 1 0 2-4.5M4 4v4h4"/></svg>左旋</span>
+            <span class="tool"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M16 4v4h-4"/></svg>右旋</span>
+            <span class="tool"><svg viewBox="0 0 20 20"><path d="M10 4v12M4 10h12"/></svg>插入空白页</span>
+            <span class="tool"><svg viewBox="0 0 20 20"><path d="M3 5.5h5l1.4 1.8H17v8.2H3z"/><path d="M10 9v4M8 11h4"/></svg>追加 PDF / 图片</span>
+            <span class="tool"><svg viewBox="0 0 20 20"><path d="M4 6h12M6 6V4.5h8V6M5.5 6l.7 9.5h7.6L14.5 6"/></svg>删除页</span>
+          </div>
+          <div class="win-body">
+            <aside class="win-side">
+              <div class="side-tabs"><span class="is-on">文件</span><span>页面</span><span>目录</span></div>
+              <div class="thumbs">
+                <div class="th is-on">
+                  <span class="th-paper"><i class="th-red"></i><i class="th-line"></i><i class="th-line"></i><i class="th-blue"></i></span>
+                  <b>1</b>
+                </div>
+                <div class="th">
+                  <span class="th-paper"><i class="th-blue"></i><i class="th-line"></i></span>
+                  <b>2</b>
+                </div>
+              </div>
+            </aside>
+            <div class="win-canvas">
+              <div class="sheet">
+                <div class="sheet-page">
+                   <img class="doc doc--inv" src="assets/doc-invoice.png" width="1600" height="1136" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
+                  <div class="cutline"><i></i><span>裁剪线</span><i></i></div>
+                  <img class="doc doc--train" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
+                </div>
+                <span class="sheet-no">1 / 2</span>
+              </div>
+            </div>
+          </div>
+          <div class="win-status">
+            <span class="mono">1 / 2</span>
+            <span class="zoom"><i style="width:64%"></i></span>
+            <span class="mono">110%</span>
+            <span class="grow"></span>
+            <span class="status-note">共 2 张票据 · 金额已识别 ¥441.00</span>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="feature paper"><div class="wrap edit">
-      <div><h2>把附件收进<br>同一份 PDF。</h2><p>报销单后面少一张付款截图？在「页面」里追加图片，它就排在文末。横着的页面可以转正，需要单发的那一页也能另存。</p>
-      <dl><dt>改原文</dt><dd>直接修改 PDF 中可编辑的文字。</dd><dt>做批注</dt><dd>圈出条款，画上箭头，盖上「已审核」。</dd></dl></div>
-      <figure class="screen"><img src="assets/pages.png" alt="页面工具栏提供旋转、插入空白页、追加 PDF 或图片以及删除页" loading="lazy" width="1280" height="860"></figure>
-    </div></section>
-    <section id="download">
+
+    <!-- 浅色区：两段功能，说明都放在票据旁边，不写空话 -->
+    <section class="light" id="print">
+      <div class="wrap feature">
+        <div class="feature-copy">
+          <p class="eyebrow dark">打印拼版</p>
+          <h2>上下两张，<br>一刀就分开。</h2>
+          <p class="lead dark">拖入票据后选「上下两栏」，预览里按顺序排好再打印。要剪开贴单就在中间加一条裁剪线；也可以横排、四联，或让清单另起一页。</p>
+          <ul class="ticks">
+            <li>PDF 和 JPG、PNG 都能直接放进来</li>
+            <li>自动读取票据金额并合计</li>
+            <li>顺序、边距、份数都在预览里调整</li>
+          </ul>
+        </div>
+        <div class="feature-art">
+          <div class="panel panel--toolbar">
+            <div class="panel-head"><span>打印排版</span><span class="mono">A4 · 2×1</span></div>
+            <div class="layout-pick">
+              <span class="lp"><i class="lp-a"></i>单页</span>
+              <span class="lp is-on"><i class="lp-b"></i>上下两栏</span>
+              <span class="lp"><i class="lp-c"></i>四联</span>
+            </div>
+            <div class="panel-row">
+              <span>裁剪线</span><span class="switch is-on"></span>
+              <span class="panel-hint">打印后沿虚线剪开</span>
+            </div>
+          </div>
+          <div class="panel panel--stack">
+             <img class="doc doc--inv slot--card" src="assets/doc-invoice.png" width="1600" height="1136" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
+            <img class="doc doc--train slot--card2" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="light light--alt" id="pages">
+      <div class="wrap feature feature--flip">
+        <div class="feature-art feature-art--left">
+          <div class="stackmock">
+             <img class="doc doc--inv slot--big" src="assets/doc-invoice.png" width="1600" height="1136" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
+            <img class="doc doc--train slot--over" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
+          </div>
+        </div>
+        <div class="feature-copy">
+          <p class="eyebrow dark">页面与内容</p>
+          <h2>少的那一页，<br>补回去。</h2>
+          <p class="lead dark">报销单后面缺一张付款截图，就在「页面」里追加图片或 PDF，它会排在文末。横过来的页面转正，只需要单发的一页也能另存出去。</p>
+          <dl class="specs">
+            <div><dt>改原文</dt><dd>直接修改 PDF 里可编辑的文字，字体与位置保持原样。</dd></div>
+            <div><dt>做批注</dt><dd>圈出条款、画箭头、盖上「已审核」，标注随文件一起保存。</dd></div>
+            <div><dt>合并与拆分</dt><dd>多份 PDF 合成一份，或把某一页单独导出来。</dd></div>
+            <div><dt>重整页面</dt><dd>旋转、插入空白页、删除页，顺序拖一下就换。</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 下载：三张玻璃卡，各自的平台标识与安装格式 -->
+    <section class="download" id="download">
       <div class="wrap">
-        <div class="download-title"><h2>下载聆境 PDF</h2><a href="https://github.com/giszhc/lingjing-pdf/releases">版本记录</a></div>
-        <div class="platforms">
-          <section><h3>Windows</h3><p id="win-status">Windows x64</p>
-            <div class="buttons" id="win-links"><a class="outline" href="https://github.com/giszhc/lingjing-pdf/releases/latest">查看最新正式版</a></div>
-          </section>
-          <section id="mac-download"><h3>macOS</h3><p id="mac-status" aria-live="polite">按 Mac 芯片选择安装包。</p>
-            <div class="buttons" id="mac-links"><a class="outline" href="https://github.com/giszhc/lingjing-pdf/releases/latest">查看最新正式版</a></div>
-          </section>
+        <div class="dl-head">
+          <p class="eyebrow">下载</p>
+          <h2>挑一个装上去。</h2>
+          <p class="dl-sub">安装包托管在 GitHub，双击即可安装；应用内可以检查更新。当前最新正式版 <span class="mono" data-fill="ver">v0.1.15</span>。</p>
+        </div>
+
+        <div class="dl-grid">
+          <article class="dl-card" data-platform="win">
+            <div class="dl-os">
+              <svg class="os-logo" viewBox="0 0 23 23" aria-hidden="true">
+                <rect x="0" y="0" width="10.4" height="10.4" fill="#F25022"/>
+                <rect x="12.6" y="0" width="10.4" height="10.4" fill="#7FBA00"/>
+                <rect x="0" y="12.6" width="10.4" height="10.4" fill="#00A4EF"/>
+                <rect x="12.6" y="12.6" width="10.4" height="10.4" fill="#FFB900"/>
+              </svg>
+              <div><h3>Windows</h3><p>Windows 10 / 11 · x64</p></div>
+              <span class="badge">你的设备</span>
+            </div>
+            <dl class="dl-meta">
+              <div><dt>格式</dt><dd class="mono" data-fill="fmt">.exe</dd></div>
+              <div><dt>大小</dt><dd class="mono" data-fill="size">7.6 MB</dd></div>
+              <div><dt>版本</dt><dd class="mono" data-fill="ver">v0.1.15</dd></div>
+            </dl>
+            <a class="btn btn-dl" data-fill="link" href="https://github.com/giszhc/lingjing-pdf/releases/latest">下载安装程序<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8.2M4.6 7.6 8 11l3.4-3.4M3 13.5h10"/></svg></a>
+          </article>
+
+          <article class="dl-card" data-platform="mac-arm">
+            <div class="dl-os">
+              <svg class="os-logo os-logo--apple" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16.9 12.6c0-2 1.6-3.1 1.7-3.2-1-1.5-2.5-1.7-3-1.8-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.8.9-3.6 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 3-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-3-1.2-3-3.6zM14.8 6c.6-.8 1.1-1.9 1-3-1 .1-2.2.7-3 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.3-.6 3-1.5z"/>
+              </svg>
+              <div><h3>macOS</h3><p>Apple 芯片 · M1 到 M4</p></div>
+              <span class="badge">你的设备</span>
+            </div>
+            <dl class="dl-meta">
+              <div><dt>格式</dt><dd class="mono" data-fill="fmt">.dmg</dd></div>
+              <div><dt>大小</dt><dd class="mono" data-fill="size">12.4 MB</dd></div>
+              <div><dt>版本</dt><dd class="mono" data-fill="ver">v0.1.15</dd></div>
+            </dl>
+            <a class="btn btn-dl" data-fill="link" href="https://github.com/giszhc/lingjing-pdf/releases/latest">下载 Apple 芯片版<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8.2M4.6 7.6 8 11l3.4-3.4M3 13.5h10"/></svg></a>
+          </article>
+
+          <article class="dl-card" data-platform="mac-intel">
+            <div class="dl-os">
+              <svg class="os-logo os-logo--apple" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16.9 12.6c0-2 1.6-3.1 1.7-3.2-1-1.5-2.5-1.7-3-1.8-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.9-.8-1.5 0-2.8.9-3.6 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.2 1.1 0 1.6-.7 3-.7 1.4 0 1.8.7 3 .7 1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.2-2.6-.1 0-3-1.2-3-3.6zM14.8 6c.6-.8 1.1-1.9 1-3-1 .1-2.2.7-3 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.3-.6 3-1.5z"/>
+              </svg>
+              <div><h3>macOS</h3><p>Intel 芯片 · 2020 年前机型</p></div>
+              <span class="badge">你的设备</span>
+            </div>
+            <dl class="dl-meta">
+              <div><dt>格式</dt><dd class="mono" data-fill="fmt">.dmg</dd></div>
+              <div><dt>大小</dt><dd class="mono" data-fill="size">12.5 MB</dd></div>
+              <div><dt>版本</dt><dd class="mono" data-fill="ver">v0.1.15</dd></div>
+            </dl>
+            <a class="btn btn-dl" data-fill="link" href="https://github.com/giszhc/lingjing-pdf/releases/latest">下载 Intel 版<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8.2M4.6 7.6 8 11l3.4-3.4M3 13.5h10"/></svg></a>
+          </article>
+        </div>
+
+        <div class="dl-foot">
+          <p>分不清芯片？苹果菜单 ›「关于本机」，芯片一栏写着 Apple M 系列的选左边那张，写着 Intel 的选右边那张。</p>
+          <p class="mono dl-links"><a href="https://github.com/giszhc/lingjing-pdf/releases">全部版本</a><span>·</span><a href="https://github.com/giszhc/lingjing-pdf/releases/latest">校验值 (SHA-256)</a></p>
         </div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap foot">
-      <div class="footer-info">
-        <div class="footer-brand"><img src="assets/appIcon.png" width="48" height="48" alt=""><strong>聆境 PDF</strong></div>
-        <p>宇境自主研发</p>
-        <a class="feedback" href="mailto:yjnova@126.com">联系与反馈 · yjnova@126.com</a>
+
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img src="assets/appIcon.png" width="36" height="36" alt="">
+        <div><strong>聆境 PDF</strong><span>宇境出品 · 2026</span></div>
       </div>
-      <div class="community"><div><h3>关注宇境公众号</h3><p>微信扫码，了解产品更新</p></div>
-        <details class="wechat-zoom"><summary aria-label="放大或收起宇境公众号二维码"><img src="assets/yujingWechat.png" width="200" height="200" loading="lazy" alt="宇境微信公众号二维码"></summary></details>
+      <div class="foot-links">
+        <a href="mailto:yjnova@126.com">yjnova@126.com</a>
+        <a href="https://github.com/giszhc/lingjing-pdf">GitHub</a>
+        <a href="https://github.com/giszhc/lingjing-pdf/releases">版本记录</a>
+      </div>
+      <div class="foot-qr">
+        <p>宇境公众号</p>
+        <img src="assets/yujingWechat.png" width="84" height="84" alt="宇境微信公众号二维码" loading="lazy">
       </div>
     </div>
   </footer>
