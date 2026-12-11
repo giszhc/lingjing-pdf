@@ -7,7 +7,24 @@ const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 24)
 onScroll()
 window.addEventListener('scroll', onScroll, { passive: true })
 
-/* ---------- 2. 入场动效：只做一次，滚出视口不再回收 ---------- */
+/* ---------- 2. 导航高亮：滚到哪个区块，就给对应链接加下划线 ---------- */
+const sectionLinks = Array.from(document.querySelectorAll('.links a[href^="#"]'))
+const sectionTargets = sectionLinks
+  .map(link => ({ link, el: document.querySelector(link.getAttribute('href')) }))
+  .filter(item => item.el)
+const markActiveSection = () => {
+  const line = window.innerHeight * 0.35
+  let current = null
+  sectionTargets.forEach(item => {
+    if (item.el.getBoundingClientRect().top <= line) current = item
+  })
+  sectionLinks.forEach(link => link.classList.remove('is-active'))
+  if (current) current.link.classList.add('is-active')
+}
+markActiveSection()
+window.addEventListener('scroll', markActiveSection, { passive: true })
+
+/* ---------- 3. 入场动效：只做一次，滚出视口不再回收 ---------- */
 const revealTargets = document.querySelectorAll(
   '.hero-copy, .hero-art, .win, .feature-copy, .feature-art, .dl-head, .dl-card, .dl-foot'
 )
@@ -27,7 +44,7 @@ if ('IntersectionObserver' in window && !reduceMotion) {
   revealTargets.forEach(el => io.observe(el))
 }
 
-/* ---------- 3. 下载卡的玻璃高光跟随指针 ---------- */
+/* ---------- 4. 下载卡的玻璃高光跟随指针 ---------- */
 document.querySelectorAll('.dl-card').forEach(card => {
   card.addEventListener('pointermove', event => {
     const box = card.getBoundingClientRect()
@@ -36,7 +53,7 @@ document.querySelectorAll('.dl-card').forEach(card => {
   })
 })
 
-/* ---------- 4. 下载入口：读公开仓库最新正式版 ----------
+/* ---------- 5. 下载入口：读公开仓库最新正式版 ----------
    三张卡分别对应 Windows x64、macOS Apple 芯片、macOS Intel。
    接口限流、离线或某平台缺包时，卡片保持 HTML 里写好的兜底链接与文案。 */
 const RELEASE_API = 'https://api.github.com/repos/giszhc/lingjing-pdf/releases/latest'

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="聆境 PDF 是宇境自研的本地 PDF 编辑器：把两张发票拼在一张 A4 上打印，追加图片补全报销附件，直接修改 PDF 文字并加批注。支持 Windows 与 macOS（Apple 芯片 / Intel），文件全程在本机处理。">
-  <meta name="theme-color" content="#07080b">
+  <meta name="theme-color" content="#eef3fa">
   <title>聆境 PDF · 把票据拼好，再改 PDF</title>
   <link rel="icon" href="assets/appIcon.png">
   <link rel="stylesheet" href="site.css?v=glass-1">
@@ -30,7 +30,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><i class="pulse"></i>本地 PDF 编辑器 · Windows / macOS</p>
-          <h1>把票据拼好，<br>再改 PDF。</h1>
+          <h1>把票据拼好，<br>再改 <em>PDF</em>。</h1>
           <p class="lead">两张发票排进一张 A4，打印出来剪开贴单；漏掉的付款截图，直接追加到文件末尾。整份文件都在本机处理。</p>
           <div class="cta">
             <a class="btn btn-solid" href="#download">下载安装包<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8.2M4.6 7.6 8 11l3.4-3.4M3 13.5h10"/></svg></a>
@@ -45,7 +45,7 @@
 
         <div class="hero-art">
           <figure class="tickets" aria-label="两张待拼版的票据样张">
-             <img class="doc doc--inv tickets-a" src="assets/doc-invoice.png" width="1600" height="1136" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
+             <img class="doc doc--inv tickets-a" src="assets/doc-invoice.png" width="1958" height="1304" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
             <img class="doc doc--train tickets-b" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
             <div class="tickets-tag">
               <span class="tag-line"><i></i>2 张票据 · 已排入 A4</span>
@@ -97,7 +97,7 @@
             <div class="win-canvas">
               <div class="sheet">
                 <div class="sheet-page">
-                   <img class="doc doc--inv" src="assets/doc-invoice.png" width="1600" height="1136" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
+                   <img class="doc doc--inv" src="assets/doc-invoice.png" width="1958" height="1304" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
                   <div class="cutline"><i></i><span>裁剪线</span><i></i></div>
                   <img class="doc doc--train" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
                 </div>
@@ -112,6 +112,18 @@
             <span class="grow"></span>
             <span class="status-note">共 2 张票据 · 金额已识别 ¥441.00</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 数据条：四组事实，作为首屏与功能区之间的缓冲 -->
+    <section class="stats">
+      <div class="wrap">
+        <div class="stats-grid">
+          <div class="stat"><b>2 张</b><span>票据拼进一张 A4</span></div>
+          <div class="stat"><b>100%</b><span>本地处理 · 文件不出机器</span></div>
+          <div class="stat"><b>3</b><span>平台安装包 · Windows / M 芯片 / Intel</span></div>
+          <div class="stat"><b>0 元</b><span>免费使用 · 无内购无广告</span></div>
         </div>
       </div>
     </section>
@@ -142,9 +154,15 @@
               <span class="panel-hint">打印后沿虚线剪开</span>
             </div>
           </div>
-          <div class="panel panel--stack">
-             <img class="doc doc--inv slot--card" src="assets/doc-invoice.png" width="1600" height="1136" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
-            <img class="doc doc--train slot--card2" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
+          <div class="print-sheet">
+            <div class="sheet">
+              <div class="sheet-page">
+                <img class="doc doc--inv" src="assets/doc-invoice.png" width="1958" height="1304" alt="电子发票（普通发票）样张">
+                <div class="cutline"><i></i><span>裁剪线</span><i></i></div>
+                <img class="doc doc--train" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
+              </div>
+              <span class="sheet-no">1</span>
+            </div>
           </div>
         </div>
       </div>
@@ -154,7 +172,7 @@
       <div class="wrap feature feature--flip">
         <div class="feature-art feature-art--left">
           <div class="stackmock">
-             <img class="doc doc--inv slot--big" src="assets/doc-invoice.png" width="1600" height="1136" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
+             <img class="doc doc--inv slot--big" src="assets/doc-invoice.png" width="1958" height="1304" alt="电子发票（普通发票）样张，纳税人识别号与票据号码已打码">
             <img class="doc doc--train slot--over" src="assets/doc-train.png" width="2260" height="1270" alt="电子发票（铁路电子客票）样张，身份证件号与购买方信息已打码">
           </div>
         </div>
